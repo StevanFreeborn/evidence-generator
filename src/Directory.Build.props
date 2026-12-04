@@ -5,7 +5,6 @@
     <EnableSdkContainerSupport>true</EnableSdkContainerSupport>
     <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra</ContainerBaseImage>
     <ContainerRepository>evidence-generator</ContainerRepository>
-    <NoWarn>$(NoWarn);NU1902;NU1903</NoWarn>
 
     <PublishProfile Condition="'$(PublishProfile)' == '' and '$(PublishContainer)' == 'true'">DefaultContainer</PublishProfile>
     <RuntimeIdentifier Condition="'$(PublishContainer)' == 'true' or '$(PublishProfile)' == 'DefaultContainer'">linux-arm64</RuntimeIdentifier>
