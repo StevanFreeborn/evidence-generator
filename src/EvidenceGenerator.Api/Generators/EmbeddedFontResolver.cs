@@ -1,4 +1,4 @@
-using PdfSharpCore.Fonts;
+using PdfSharp.Fonts;
 
 namespace EvidenceGenerator.Api.Generators;
 
@@ -23,8 +23,6 @@ internal sealed class EmbeddedFontResolver : IFontResolver
     return ms.ToArray();
   }
 
-  public string DefaultFontName => "LiberationSans";
-
   public byte[] GetFont(string faceName)
   {
     return LazyFontData.Value;
@@ -32,6 +30,6 @@ internal sealed class EmbeddedFontResolver : IFontResolver
 
   public FontResolverInfo ResolveTypeface(string familyName, bool isBold, bool isItalic)
   {
-    return new FontResolverInfo("LiberationSans");
+    return new FontResolverInfo("LiberationSans-Regular");
   }
 }

@@ -3,7 +3,7 @@ using System.Text;
 using EvidenceGenerator.Api.Generators;
 using EvidenceGenerator.Api.Requests;
 
-using PdfSharpCore.Pdf.IO;
+using PdfSharp.Pdf.IO;
 
 namespace EvidenceGenerator.Api.Tests.Generators;
 
@@ -45,7 +45,7 @@ public class PdfFileGeneratorTests
 
     result.Stream.Position = 0;
 
-    var doc = PdfReader.Open(result.Stream, PdfDocumentOpenMode.ReadOnly);
+    var doc = PdfReader.Open(result.Stream, PdfDocumentOpenMode.Import);
 
     Assert.True(doc.PageCount >= 1);
   }

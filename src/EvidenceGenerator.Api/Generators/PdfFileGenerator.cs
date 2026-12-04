@@ -1,8 +1,8 @@
 using EvidenceGenerator.Api.Requests;
 
-using PdfSharpCore.Drawing;
-using PdfSharpCore.Fonts;
-using PdfSharpCore.Pdf;
+using PdfSharp.Drawing;
+using PdfSharp.Fonts;
+using PdfSharp.Pdf;
 
 namespace EvidenceGenerator.Api.Generators;
 
@@ -28,7 +28,7 @@ internal sealed class PdfFileGenerator : FileGeneratorBase<PdfEvidenceRequest>
     {
       if (s_fontResolverInitialized is false)
       {
-        GlobalFontSettings.FontResolver ??= new EmbeddedFontResolver();
+        GlobalFontSettings.FontResolver = new EmbeddedFontResolver();
 
         s_fontResolverInitialized = true;
       }
@@ -47,9 +47,9 @@ internal sealed class PdfFileGenerator : FileGeneratorBase<PdfEvidenceRequest>
 
     try
     {
-      var titleFont = new XFont("LiberationSans", 18, XFontStyle.Bold);
-      var headingFont = new XFont("LiberationSans", 14, XFontStyle.Bold);
-      var bodyFont = new XFont("LiberationSans", 11, XFontStyle.Regular);
+      var titleFont = new XFont("LiberationSans", 18, XFontStyleEx.Bold);
+      var headingFont = new XFont("LiberationSans", 14, XFontStyleEx.Bold);
+      var bodyFont = new XFont("LiberationSans", 11, XFontStyleEx.Regular);
 
       double margin = 40;
       double yPos = 40;
